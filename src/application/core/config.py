@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     ROOT_PATH: str = ''
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 5
-    SECRET_AUTH_KEY: str = "9c6990c92577fc0c09c4c70d8f0cf3af5ef1e481da5c2d3a6d62fb4961e7caf4"
+    SECRET_AUTH_KEY: SecretStr
     AUTH_ALGORITHM: str = "HS256"
 
     POSTGRES_SCHEMA: str
