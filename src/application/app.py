@@ -9,6 +9,8 @@ from application.infrastructure.s3.storage import storage
 
 from application.api.images import router as image_router
 
+from application.api.posts import router as post_router
+
 # Что-бы бакет создался как я понял автоматически при старте
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,5 +31,6 @@ def create_app() -> FastAPI:
     app.include_router(user_router, prefix="/api/v1/user", tags=["User"])
     app.include_router(auth_router, prefix="/api/v1", tags=["Auth"])
     app.include_router(image_router, prefix="/api/v1", tags=["Image"])
+    app.include_router(post_router, prefix="/api/v1", tags=["Post"])
 
     return app

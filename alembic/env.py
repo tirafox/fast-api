@@ -11,6 +11,7 @@ from alembic import context
 from application.core.config import settings
 from application.infrastructure.postgres.database import Base  # noqa
 from application.infrastructure.postgres.models.users import *  # noqa
+from application.infrastructure.postgres.models.posts import *  # noqa
 
 CREATE_SCHEMA_QUERY = f"CREATE SCHEMA IF NOT EXISTS {settings.POSTGRES_SCHEMA};"
 
