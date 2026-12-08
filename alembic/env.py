@@ -10,6 +10,7 @@ from alembic import context
 # access to the values within the .ini file in use.
 from application.core.config import settings
 from application.infrastructure.postgres.database import Base  # noqa
+from application.infrastructure.postgres.models.users import *  # noqa
 
 CREATE_SCHEMA_QUERY = f"CREATE SCHEMA IF NOT EXISTS {settings.POSTGRES_SCHEMA};"
 
