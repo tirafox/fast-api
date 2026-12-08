@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: SecretStr
     POSTGRES_RECONNECT_INTERVAL_SEC: int
 
+    S3_ENDPOINT_URL: str
+    S3_ACCESS_KEY: SecretStr
+    S3_SECRET_KEY: SecretStr
+    S3_BUCKET: str
+    MAX_IMAGE_SIZE_MB: int = 10
+
     @property
     def postgres_url(self) -> str:
         creds = f"{self.POSTGRES_USER.get_secret_value()}:{self.POSTGRES_PASSWORD.get_secret_value()}"

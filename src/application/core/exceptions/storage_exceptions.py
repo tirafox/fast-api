@@ -1,0 +1,2 @@
+class FileNotFoundInStorageException(Exception):
+    pass

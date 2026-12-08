@@ -16,3 +16,22 @@ class UserLoginIsNotUniqueException(BaseDomainException):
 
     def __init__(self, login: str) -> None:
         super().__init__(detail=self._exception_text_template.format(login=login))
+
+# Файликиии
+class UploadFileIsNotImageException(BaseDomainException):
+    _exception_text = "Загруженный файл не является изображением"
+
+    def __init__(self) -> None:
+        super().__init__(detail=self._exception_text)
+
+class ImageTooLargeException(BaseDomainException):
+    _exception_text = "Изображение слишком большое"
+
+    def __init__(self) -> None:
+        super().__init__(detail=self._exception_text)
+
+class ImageNotFoundException(BaseDomainException):
+    _exception_text = "Изображение не найдено"
+
+    def __init__(self) -> None:
+        super().__init__(detail=self._exception_text)

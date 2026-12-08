@@ -1,6 +1,8 @@
 from application.domain.auth.use_cases.authenticate_user import AuthenticateUserUseCase
 from application.domain.auth.use_cases.create_access_token import CreateAccessTokenUseCase
 from application.domain.user.use_cases.create_user import CreateUserUseCase
+from application.domain.image.use_cases.get_image import GetImageUseCase
+from application.domain.image.use_cases.upload_image import UploadImageUseCase
 
 # Фабрики юзкейсов. Ручки получают юзкейс через Depends(<фабрика>),
 # а не создают его сами - так в тестах юзкейс можно подменить.
@@ -16,3 +18,9 @@ def authenticate_user_use_case() -> AuthenticateUserUseCase:
 
 def create_access_token_use_case() -> CreateAccessTokenUseCase:
     return CreateAccessTokenUseCase()
+
+def upload_image_use_case() -> UploadImageUseCase:
+    return UploadImageUseCase()
+
+def get_image_use_case() -> GetImageUseCase:
+    return GetImageUseCase()
